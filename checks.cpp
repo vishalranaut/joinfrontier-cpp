@@ -16,5 +16,13 @@ int main() {
     assert(false);
   } catch (const std::invalid_argument &) {
   };
+
+  // Both orders have the same upper cost. Only the lower estimate
+  // distinguishes the better first join (relations 1 and 2).
+  auto tied = optimize({10, 10, 10}, {{0, 1, 0.5L, 1}, {1, 2, 0.25L, 1}});
+  assert(tied.worst == 1100 && tied.best == 150);
+  assert(tied.low == 125 && tied.high == 1000);
+  auto reversed = optimize({10, 10, 10}, {{2, 1, 0.25L, 1}, {1, 0, 0.5L, 1}});
+  assert(reversed.tree == tied.tree && reversed.best == tied.best);
   return 0;
 }
